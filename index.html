@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JavaScript Interactive Photo Gallery</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Interactive Photo Gallery</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -16,11 +16,17 @@
       align-items: center;
     }
 
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
     #image {
       width: 100%;
-      max-width: 575px;
-      height: 320px;
-      border: 2px solid #444;
+      max-width: 600px;
+      height: 340px;
+      border: 2px solid #555555;
       margin-bottom: 20px;
       background-color: #1e1e1e;
       background-size: cover;
@@ -33,7 +39,8 @@
       padding: 16px;
       box-sizing: border-box;
       font-size: 1.15rem;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
     }
 
     .gallery {
@@ -41,43 +48,85 @@
       gap: 12px;
       flex-wrap: wrap;
       justify-content: center;
+      max-width: 620px;
     }
 
     .preview {
-      width: 150px;
-      height: 100px;
+      width: 180px;
+      height: 120px;
       object-fit: cover;
-      border: 2px solid #555;
+      border: 2px solid #555555;
       cursor: pointer;
+    }
+
+    .preview:focus {
+      outline: 3px solid #ffd54f;
+      outline-offset: 2px;
     }
   </style>
 </head>
-<body>
-  <div id="image">Hover over an image below to display here.</div>
+<body onload="addTabFocus()">
+  <main>
+    <h1>Interactive Photo Gallery</h1>
+    <div id="image">Hover over an image below to display here.</div>
 
-  <div class="gallery">
-    <img
-      class="preview"
-      src="https://picsum.photos/id/1015/600/400"
-      alt="River valley surrounded by mountains"
-      onmouseover="upDate(this)"
-      onmouseleave="undo()"
-    />
-    <img
-      class="preview"
-      src="https://picsum.photos/id/1018/600/400"
-      alt="Misty alpine hills under soft sky"
-      onmouseover="upDate(this)"
-      onmouseleave="undo()"
-    />
-    <img
-      class="preview"
-      src="https://picsum.photos/id/1025/600/400"
-      alt="Pug wrapped in a cozy blanket"
-      onmouseover="upDate(this)"
-      onmouseleave="undo()"
-    />
-  </div>
+    <div class="gallery">
+      <img
+        class="preview"
+        src="https://picsum.photos/id/1015/600/400"
+        alt="River valley surrounded by steep forested mountains"
+        onmouseover="upDate(this)"
+        onmouseleave="undo()"
+        onfocus="upDate(this)"
+        onblur="undo()"
+      >
+      <img
+        class="preview"
+        src="https://picsum.photos/id/1018/600/400"
+        alt="Misty alpine hills under an overcast sky"
+        onmouseover="upDate(this)"
+        onmouseleave="undo()"
+        onfocus="upDate(this)"
+        onblur="undo()"
+      >
+      <img
+        class="preview"
+        src="https://picsum.photos/id/1025/600/400"
+        alt="Small pug dog wrapped in a warm blanket"
+        onmouseover="upDate(this)"
+        onmouseleave="undo()"
+        onfocus="upDate(this)"
+        onblur="undo()"
+      >
+      <img
+        class="preview"
+        src="https://picsum.photos/id/1035/600/400"
+        alt="Waterfall cascading down mossy rocks into a stream"
+        onmouseover="upDate(this)"
+        onmouseleave="undo()"
+        onfocus="upDate(this)"
+        onblur="undo()"
+      >
+      <img
+        class="preview"
+        src="https://picsum.photos/id/1039/600/400"
+        alt="Sunbeams shining through dense green forest trees"
+        onmouseover="upDate(this)"
+        onmouseleave="undo()"
+        onfocus="upDate(this)"
+        onblur="undo()"
+      >
+      <img
+        class="preview"
+        src="https://picsum.photos/id/1043/600/400"
+        alt="Calm lake reflecting snow-dusted mountain peaks at dusk"
+        onmouseover="upDate(this)"
+        onmouseleave="undo()"
+        onfocus="upDate(this)"
+        onblur="undo()"
+      >
+    </div>
+  </main>
 
   <script>
     function upDate(previewPic) {
@@ -96,6 +145,15 @@
       const imageDiv = document.getElementById("image");
       imageDiv.style.backgroundImage = 'url("")';
       imageDiv.innerHTML = "Hover over an image below to display here.";
+    }
+
+    function addTabFocus() {
+      console.log("onload event triggered: adding tabindex to gallery images");
+
+      const images = document.querySelectorAll(".preview");
+      for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
     }
   </script>
 </body>
